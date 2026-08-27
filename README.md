@@ -1,6 +1,11 @@
 # ab-test-analysis
 
-![CI](https://github.com/weitingyen168/ab-test-analysis/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/weitingyen168/ab-test-analysis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/weitingyen168/ab-test-analysis/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3110/)
+
+> A rigorous, reproducible A/B-test analysis of a checkout-page redesign, backed
+> by a from-scratch, fully unit-tested statistics package.
 
 End-to-end analysis of a randomized online experiment (an A/B test on a
 **checkout-page redesign**): a notebook-forward analytical narrative backed by a
@@ -102,6 +107,19 @@ jupyter nbconvert --to notebook --execute notebooks/ab_test_analysis.ipynb --out
 ```
 
 Or just open `notebooks/ab_test_analysis.ipynb` and run all cells.
+
+## Testing
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+pytest -q
+```
+
+Tests are fully offline and check every statistical helper in `src/stats.py`
+against a SciPy reference (z-test, Welch t-test, confidence intervals, SRM, and
+power). `pytest.ini` enables coverage by default
+(`--cov=src --cov-report=term-missing`), so a coverage summary prints after every
+run and in CI.
 
 ## Project layout
 
