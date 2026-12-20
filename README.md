@@ -9,11 +9,9 @@ first principles with NumPy/SciPy so every formula is checked against a SciPy
 reference in CI, and the whole thing runs on **self-contained synthetic data** —
 no downloads, no credentials.
 
-> Why this repo stands out: it treats an A/B test the way a careful analyst
-> actually would — **SRM sanity check first**, pooled-SE hypothesis test with a
-> confidence interval on the lift, an honest **power/MDE** discussion, and a
-> **guardrail** check before recommending a ship. The interesting part isn't
-> getting a p-value; it's knowing which p-values to trust.
+**Design choices:** check sample-ratio mismatch before reading any result, use
+the pooled SE for the test and the unpooled SE for the confidence interval, and
+check a guardrail (order value) before recommending a ship.
 
 > **Note:** the dataset is **synthetic**, generated deterministically by
 > `data/generate_data.py` with a real +1.5pp conversion effect (and a smaller
